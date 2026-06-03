@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card text-center">
+                <div class="card-header bg-success text-white">
+                    <h3>Rental Confirmed!</h3>
+                </div>
+                <div class="card-body">
+                    <i class="fas fa-check-circle fa-5x text-success mb-3"></i>
+                    <h4>Your rental has been successfully processed</h4>
+                    <p>Rental ID: #{{ rental.id }}</p>
+                    <p>Bicycle: {{ rental.bicycle.name }}</p>
+                    <p>Rental Type: {{ rental.get_rental_type_display }}</p>
+                    <p>Start Time: {{ rental.start_time }}</p>
+                    <p>End Time: {{ rental.end_time }}</p>
+                    <p class="h4">Total Price: ${{ rental.total_price }}</p>
+                    <hr>
+                    <a href="{% url 'my_rentals' %}" class="btn btn-primary">View My Rentals</a>
+                    <a href="{% url 'home' %}" class="btn btn-secondary">Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

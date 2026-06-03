@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>My Rentals</h2>
+    
+    <!-- SECTION 1: I AM RENTING (as a customer) -->
+    <h3 class="mt-4"> Bicycles I'm Renting</h3>
+    <div class="row">
+        {% for rental in active_rentals %}
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5>{{ rental.bicycle.name }}</h5>
+                    <p><strong>Type:</strong> {{ rental.get_rental_type_display }}</p>
+                    <p><strong>Start:</strong> {{ rental.start_time }}</p>
+                    <p><strong>End:</strong> {{ rental.end_time }}</p>
+                    <p><strong>Total:</strong> ${{ rental.total_price }}</p>
+                    <a href="{% url 'return_bicycle' rental.id %}" class="btn btn-warning" onclick="return confirm('Return this bicycle?')">Return Bicycle</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">You have no active rentals</div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- SECTION 2: PENDING RENTALS (as a customer) -->
+    <h3 class="mt-4"> Pending Rentals</h3>
+    <div class="row">
+        {% for rental in pending_rentals %}
+        <div class="col-md-6 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5>{{ rental.bicycle.name }}</h5>
+                    <p><strong>Type:</strong> {{ rental.get_rental_type_display }}</p>
+                    <p><strong>Start:</strong> {{ rental.start_time }}</p>
+                    <p><strong>End:</strong> {{ rental.end_time }}</p>
+                    <p><strong>Total:</strong> ${{ rental.total_price }}</p>
+                    <a href="{% url 'cancel_rental' rental.id %}" class="btn btn-danger" onclick="return confirm('Cancel this rental?')">Cancel Rental</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">No pending rentals</div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- SECTION 3: OTHERS RENTING MY BICYCLES (as an owner) -->
+    {% if active_renters %}
+    <h3 class="mt-4">👥 Active Renters (People renting my bicycles)</h3>
+    <div class="row">
+        {% for rental in active_renters %}
+        <div class="col-md-6 mb-3">
+            <div class="card border-primary">
+                <div class="card-header bg-primary text-white">
+                    <strong>{{ rental.bicycle.name }}</strong>
+                </div>
+                <div class="card-body">
+                    <h5>Rented by: {{ rental.user.get_full_name|default:rental.user.username }}</h5>
+                    <p><strong> Email:</strong> {{ rental.user.email }}</p>
+                    <p><strong> Rental Type:</strong> {{ rental.get_rental_type_display }}</p>
+                    <p><strong> Start Time:</strong> {{ rental.start_time|date:"F j, Y, g:i a" }}</p>
+                    <p><strong> End Time:</strong> {{ rental.end_time|date:"F j, Y, g:i a" }}</p>
+                    <p><strong> Total Price:</strong> ${{ rental.total_price }}</p>
+                    
+                    {% if rental.end_time < now %}
+                        <div class="alert alert-danger"> OVERDUE - Rental period has ended</div>
+                    {% else %}
+                        <div class="alert alert-info">
+                             Time remaining: {{ rental.end_time|timeuntil }}
+                        </div>
+                    {% endif %}
+                    
+                    <div class="mt-2">
+                        <a href="mailto:{{ rental.user.email }}" class="btn btn-sm btn-info">
+                             Contact Renter
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

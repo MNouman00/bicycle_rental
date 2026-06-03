@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Filter by Category</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li><a href="{% url 'bicycle_list' %}" class="text-decoration-none">All Bicycles</a></li>
+                        {% for category in categories %}
+                        <li class="mt-2">
+                            <a href="{% url 'bicycle_list' %}?category={{ category.id }}" class="text-decoration-none">
+                                {{ category.name }}
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-9">
+            <h2 class="mb-4">Available Bicycles</h2>
+            <div class="row">
+                {% for bicycle in bicycles %}
+                <div class="col-md-4 mb-4">
+                    <div class="card bicycle-card h-100">
+                        {% if bicycle.image %}
+                        <img src="{{ bicycle.image.url }}" class="card-img-top" alt="{{ bicycle.name }}" style="height: 150px; object-fit: cover;">
+                        {% else %}
+                        <div class="card-img-top bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 150px;">
+                            <i class="fas fa-bicycle fa-3x"></i>
+                        </div>
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ bicycle.name }}</h5>
+                            <p class="card-text small">{{ bicycle.description|truncatewords:10 }}</p>
+                            <div class="mb-2">
+                                <span class="badge bg-{% if bicycle.status == 'available' %}success{% elif bicycle.status == 'rented' %}danger{% else %}warning{% endif %}">
+                                    {{ bicycle.get_status_display }}
+                                </span>
+                            </div>
+                            <div class="price-tag">${{ bicycle.price_per_hour }}/hour</div>
+                            <div class="price-tag text-info">${{ bicycle.price_per_day }}/day</div>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            {% if bicycle.status == 'available' %}
+                            <a href="{% url 'rent_bicycle' bicycle.id %}" class="btn btn-success btn-sm w-100">Rent Now</a>
+                            {% else %}
+                            <button class="btn btn-secondary btn-sm w-100" disabled>Not Available</button>
+                            {% endif %}
+                            <a href="{% url 'bicycle_detail' bicycle.id %}" class="btn btn-outline-primary btn-sm w-100 mt-2">Details</a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-info">No bicycles available at the moment.</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

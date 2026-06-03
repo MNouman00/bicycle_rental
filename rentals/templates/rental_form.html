@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Rent Bicycle: {{ bicycle.name }}</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+                        <div class="alert alert-info mt-3">
+                            <strong>Note:</strong> 
+                            <ul>
+                                <li>Hourly rentals: Minimum 1 hour</li>
+                                <li>Daily rentals: Minimum 1 day</li>
+                                <li>Late returns will incur additional charges</li>
+                            </ul>
+                        </div>
+                        <button type="submit" class="btn btn-success">Confirm Rental</button>
+                        <a href="{% url 'bicycle_detail' bicycle.id %}" class="btn btn-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

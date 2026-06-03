@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Rental History</h2>
+    
+    <h3 class="mt-4">Completed Rentals</h3>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Bicycle</th>
+                    <th>Type</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Total Price</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rental in completed_rentals %}
+                <tr>
+                    <td>{{ rental.bicycle.name }}</td>
+                    <td>{{ rental.get_rental_type_display }}</td>
+                    <td>{{ rental.start_time }}</td>
+                    <td>{{ rental.end_time }}</td>
+                    <td>${{ rental.total_price }}</td>
+                    <td><span class="badge bg-success">Completed</span></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center">No completed rentals</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <h3 class="mt-4">Cancelled Rentals</h3>
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Bicycle</th>
+                    <th>Type</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Total Price</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rental in cancelled_rentals %}
+                <tr>
+                    <td>{{ rental.bicycle.name }}</td>
+                    <td>{{ rental.get_rental_type_display }}</td>
+                    <td>{{ rental.start_time }}</td>
+                    <td>{{ rental.end_time }}</td>
+                    <td>${{ rental.total_price }}</td>
+                    <td><span class="badge bg-danger">Cancelled</span></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center">No cancelled rentals</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
